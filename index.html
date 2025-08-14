@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Artcode Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+      .carousel {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+      }
+      .carousel-item {
+        flex: 0 0 auto;
+        scroll-snap-align: start;
+      }
+      ::-webkit-scrollbar {
+        height: 8px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #7c3aed;
+        border-radius: 4px;
+      }
+      .gradient-bg {
+        background: linear-gradient(135deg, #6b21a8, #d946ef);
+      }
+      .hover-scale {
+        transition: transform 0.3s ease;
+      }
+      .hover-scale:hover {
+        transform: scale(1.05);
+      }
+      #imageModal {
+        display: none;
+      }
+      #imageModal.show {
+        display: flex;
+      }
+      #hero {
+        position: relative;
+        overflow: hidden;
+        height: 100vh;
+        padding: 0;
+      }
+      #galaxyCanvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+      }
+      section {
+        margin-top: -1px;
+        position: relative;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      .section-bg {
+        background: linear-gradient(to bottom, #111827, #1f2937);
+      }
+      .cursor {
+        animation: blink 0.7s infinite;
+      }
+      @keyframes blink {
+        0%, 100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0;
+        }
+      }
+      .contact-gradient {
+        background: linear-gradient(135deg, #4c1d95, #a855f7);
+        border-radius: 1rem;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+      }
+      .glow-effect {
+        position: relative;
+      }
+      .glow-effect::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        z-index: -1;
+      }
+      .glow-effect:hover::after {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-900 text-white">
+    <!-- Image Preview Modal -->
+    <div
+      id="imageModal"
+      class="fixed inset-0 bg-black/80 flex items-center justify-center z-50"
+    >
+      <div class="relative max-w-4xl w-full">
+        <img
+          id="modalImage"
+          src=""
+          alt="Preview"
+          class="w-full h-auto rounded-xl"
+        />
+        <button
+          id="closeModal"
+          class="absolute top-4 right-4 text-white bg-purple-600 hover:bg-purple-700 rounded-full p-2"
+        >
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Hero Section with Galaxy Effect -->
+    <section
+      id="hero"
+      class="flex flex-col justify-center items-center text-center relative"
+    >
+      <canvas id="galaxyCanvas"></canvas>
+      <img
+        src="assets/images/artCode.png"
+        alt="Artcode Logo"
+        class="w-64 h-64 mb-6 animate-logo hover-scale"
+      />
+      <h1 class="text-6xl font-extrabold mb-4 animate-title tracking-tight">
+        Artcode Portfolio
+      </h1>
+      <p id="tagline" class="text-2xl animate-tagline max-w-2xl"></p>
+    </section>
+
+    <!-- Logos & Banners Gallery -->
+    <section id="logos-banners" class="py-20 px-6 section-bg">
+      <h2 class="text-5xl font-bold text-center mb-12 text-purple-300">
+        Logos & Banners
+      </h2>
+      <div class="carousel max-w-7xl mx-auto">
+        <div
+          class="carousel-item w-96 flex-shrink-0 mx-4 relative overflow-hidden rounded-xl shadow-lg hover-scale cursor-pointer"
+          onclick="openModal('https://via.placeholder.com/800x400')"
+        >
+          <img
+            src="https://via.placeholder.com/400x200"
+            alt="Banner 1"
+            class="w-full h-64 object-cover animate-gallery"
+          />
+        </div>
+        <div
+          class="carousel-item w-96 flex-shrink-0 mx-4 relative overflow-hidden rounded-xl shadow-lg hover-scale cursor-pointer"
+          onclick="openModal('https://via.placeholder.com/800x400')"
+        >
+          <img
+            src="https://via.placeholder.com/400x200"
+            alt="Banner 2"
+            class="w-full h-64 object-cover animate-gallery"
+          />
+        </div>
+        <div
+          class="carousel-item w-96 flex-shrink-0 mx-4 relative overflow-hidden rounded-xl shadow-lg hover-scale cursor-pointer"
+          onclick="openModal('https://via.placeholder.com/800x400')"
+        >
+          <img
+            src="https://via.placeholder.com/400x200"
+            alt="Banner 3"
+            class="w-full h-64 object-cover animate-gallery"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Screens Section (Carousel) -->
+    <section id="screens" class="py-20 px-6 section-bg">
+      <h2 class="text-5xl font-bold text-center mb-12 text-purple-300">
+        Screens
+      </h2>
+      <div class="carousel max-w-7xl mx-auto">
+        <img
+          src="https://via.placeholder.com/600x400"
+          alt="Screen 1"
+          class="carousel-item w-96 h-64 object-cover rounded-xl mx-4 animate-carousel hover-scale cursor-pointer"
+          onclick="openModal('https://via.placeholder.com/800x400')"
+        />
+        <img
+          src="https://via.placeholder.com/600x400"
+          alt="Screen 2"
+          class="carousel-item w-96 h-64 object-cover rounded-xl mx-4 animate-carousel hover-scale cursor-pointer"
+          onclick="openModal('https://via.placeholder.com/800x400')"
+        />
+        <img
+          src="https://via.placeholder.com/600x400"
+          alt="Screen 3"
+          class="carousel-item w-96 h-64 object-cover rounded-xl mx-4 animate-carousel hover-scale cursor-pointer"
+          onclick="openModal('https://via.placeholder.com/800x400')"
+        />
+      </div>
+    </section>
+
+    <!-- Overlays Section -->
+    <section id="overlays" class="py-20 px-6 section-bg">
+      <h2 class="text-5xl font-bold text-center mb-12 text-purple-300">
+        Overlays
+      </h2>
+      <div class="carousel max-w-7xl mx-auto">
+        <div
+          class="carousel-item w-96 flex-shrink-0 mx-4 relative overflow-hidden rounded-xl shadow-lg hover-scale cursor-pointer"
+          onclick="openModal('https://via.placeholder.com/800x400')"
+        >
+          <img
+            src="https://via.placeholder.com/400x200"
+            alt="Overlay 1"
+            class="w-full h-64 object-cover animate-gallery"
+          />
+        </div>
+        <div
+          class="carousel-item w-96 flex-shrink-0 mx-4 relative overflow-hidden rounded-xl shadow-lg hover-scale cursor-pointer"
+          onclick="openModal('https://via.placeholder.com/800x400')"
+        >
+          <img
+            src="https://via.placeholder.com/400x200"
+            alt="Overlay 2"
+            class="w-full h-64 object-cover animate-gallery"
+          />
+        </div>
+        <div
+          class="carousel-item w-96 flex-shrink-0 mx-4 relative overflow-hidden rounded-xl shadow-lg hover-scale cursor-pointer"
+          onclick="openModal('https://via.placeholder.com/800x400')"
+        >
+          <img
+            src="https://via.placeholder.com/400x200"
+            alt="Overlay 3"
+            class="w-full h-64 object-cover animate-gallery"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Stream Packs Section -->
+    <section id="stream-packs" class="py-20 px-6 section-bg">
+      <h2 class="text-5xl font-bold text-center mb-12 text-purple-300">
+        Stream Packs
+      </h2>
+      <div class="carousel max-w-7xl mx-auto">
+        <div
+          class="carousel-item w-96 flex-shrink-0 mx-4 relative overflow-hidden rounded-xl shadow-lg hover-scale cursor-pointer"
+          onclick="openModal('https://via.placeholder.com/800x400')"
+        >
+          <img
+            src="https://via.placeholder.com/400x200"
+            alt="Stream Pack 1"
+            class="w-full h-64 object-cover animate-gallery"
+          />
+        </div>
+        <div
+          class="carousel-item w-96 flex-shrink-0 mx-4 relative overflow-hidden rounded-xl shadow-lg hover-scale cursor-pointer"
+          onclick="openModal('https://via.placeholder.com/800x400')"
+        >
+          <img
+            src="https://via.placeholder.com/400x200"
+            alt="Stream Pack 2"
+            class="w-full h-64 object-cover animate-gallery"
+          />
+        </div>
+        <div
+          class="carousel-item w-96 flex-shrink-0 mx-4 relative overflow-hidden rounded-xl shadow-lg hover-scale cursor-pointer"
+          onclick="openModal('https://via.placeholder.com/800x400')"
+        >
+          <img
+            src="https://via.placeholder.com/400x200"
+            alt="Stream Pack 3"
+            class="w-full h-64 object-cover animate-gallery"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Emotes & Alerts Section -->
+    <section id="emotes-alerts" class="py-20 px-6 section-bg">
+      <h2 class="text-5xl font-bold text-center mb-12 text-purple-300">
+        Emotes & Alerts
+      </h2>
+      <div class="carousel max-w-7xl mx-auto">
+        <img
+          src="https://via.placeholder.com/150"
+          alt="Emote 1"
+          class="carousel-item w-32 h-32 object-cover rounded-lg mx-4 animate-gallery hover-scale cursor-pointer"
+          onclick="openModal('https://via.placeholder.com/300')"
+        />
+        <img
+          src="https://via.placeholder.com/150"
+          alt="Emote 2"
+          class="carousel-item w{sec} h-32 object-cover rounded-lg mx-4 animate-gallery hover-scale cursor-pointer"
+          onclick="openModal('https://via.placeholder.com/300')"
+        />
+        <img
+          src="https://via.placeholder.com/150"
+          alt="Emote 3"
+          class="carousel-item w-32 h-32 object-cover rounded-lg mx-4 animate-gallery hover-scale cursor-pointer"
+          onclick="openModal(' Estimating completion...')"
+        />
+        <img
+          src="https://via.placeholder.com/150"
+          alt="Emote 4"
+          class="carousel-item w-32 h-32 object-cover rounded-lg mx-4 animate-gallery hover-scale cursor-pointer"
+          onclick="openModal('https://via.placeholder.com/300')"
+        />
+      </div>
+    </section>
+
+    <!-- Panels & Vtuber Art Section -->
+    <section id="panels-vtuber" class="py-20 px-6 section-bg">
+      <h2 class="text-5xl font-bold text-center mb-12 text-purple-300">
+        Panels & Vtuber Art
+      </h2>
+      <div class="carousel max-w-7xl mx-auto">
+        <div
+          class="carousel-item w-96 flex-shrink-0 mx-4 relative overflow-hidden rounded-xl shadow-lg hover-scale cursor-pointer"
+          onclick="openModal('https://via.placeholder.com/800x400')"
+        >
+          <img
+            src="https://via.placeholder.com/400x200"
+            alt="Panel 1"
+            class="w-full h-64 object-cover animate-gallery"
+          />
+        </div>
+        <div
+          class="carousel-item w-96 flex-shrink-0 mx-4 relative overflow-hidden rounded-xl shadow-lg hover-scale cursor-pointer"
+          onclick="openModal('https://via.placeholder.com/800x400')"
+        >
+          <img
+            src="https://via.placeholder.com/400x200"
+            alt="Panel 2"
+            class="w-full h-64 object-cover animate-gallery"
+          />
+        </div>
+        <div
+          class="carousel-item w-96 flex-shrink-0 mx-4 relative overflow-hidden rounded-xl shadow-lg hover-scale cursor-pointer"
+          onclick="openModal('https://via.placeholder.com/800x400')"
+        >
+          <img
+            src="https://via.placeholder.com/400x200"
+            alt="Panel 3"
+            class="w-full h-64 object-cover animate-gallery"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Enhanced Thank You & Contact Section -->
+    <section id="contact" class="py-20 px-6 text-center contact-gradient">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-5xl font-bold mb-6 text-white relative">
+          Let's Create Together!
+          <span class="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-purple-300"></span>
+        </h2>
+        <p class="text-2xl mb-10 text-gray-100 max-w-2xl mx-auto">
+          Unleash your streaming vision with our custom artwork. Contact us to bring your ideas to life or explore collaboration opportunities.
+        </p>
+        <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+          <a
+            href="mailto:contact@artcodeportfolio.com"
+            class="bg-white text-purple-900 py-3 px-8 rounded-full text-lg font-semibold hover:bg-purple-100 transition animate-contact hover-scale glow-effect"
+          >
+            Email Us
+          </a>
+          <a
+            href="https://x.com/artcodeportfolio"
+            class="bg-white text-purple-900 py-3 px-8 rounded-full text-lg font-semibold hover:bg-purple-100 transition animate-contact hover-scale glow-effect"
+          >
+            Follow on X
+          </a>
+          <a
+            href="https://discord.gg/artcodeportfolio"
+            class="bg-white text-purple-900 py-3 px-8 rounded-full text-lg font-semibold hover:bg-purple-100 transition animate-contact hover-scale glow-effect"
+          >
+            Join Our Discord
+          </a>
+        </div>
+        <div class="mt-8">
+          <p class="text-lg text-gray-200">Trusted by streamers worldwide</p>
+          <div class="flex justify-center space-x-4 mt-4">
+            <img src="https://via.placeholder.com/50" alt="Client Logo 1" class="w-12 h-12 rounded-full hover-scale" />
+            <img src="https://via.placeholder.com/50" alt="Client Logo 2" class="w-12 h-12 rounded-full hover-scale" />
+            <img src="https://via.placeholder.com/50" alt="Client Logo 3" class="w-12 h-12 rounded-full hover-scale" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 py-8 text-center text-gray-300">
+      <p class="text-lg">&copy; 2025 Artcode Portfolio. All Rights Reserved.</p>
+      <div class="mt-4 flex justify-center space-x-6">
+        <a href="https://x.com/artcodeportfolio" class="hover:text-purple-300">X (Twitter)</a>
+        <a href="mailto:contact@artcodeportfolio.com" class="hover:text-purple-300">Email</a>
+      </div>
+    </footer>
+
+    <script>
+      // Galaxy Effect for Hero Section
+      const canvas = document.getElementById("galaxyCanvas");
+      const ctx = canvas.getContext("2d");
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = document.getElementById("hero").offsetHeight;
+      }
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      const stars = [];
+      const numStars = 200;
+
+      for (let i = 0; i < numStars; i++) {
+        stars.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: Math.random() * 1.5 + 0.5,
+          vx: (Math.random() - 0.5) * 0.5,
+          vy: (Math.random() - 0.5) * 0.5,
+          opacity: Math.random() * 0.5 + 0.3,
+        });
+      }
+
+      function drawStars() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "rgba(0, 0, 50, 0.8)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        stars.forEach((star) => {
+          ctx.beginPath();
+          ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${star.opacity})`;
+          ctx.fill();
+
+          star.x += star.vx;
+          star.y += star.vy;
+
+          if (star.x < 0 || star.x > canvas.width) star.vx = -star.vx;
+          if (star.y < 0 || star.y > canvas.height) star.vy = -star.vy;
+        });
+
+        requestAnimationFrame(drawStars);
+      }
+      drawStars();
+
+      // Typing Effect for Tagline
+      const taglineElement = document.getElementById("tagline");
+      const taglines = [
+        "Transforming Your Streaming Vision with Vibrant, Custom Artworks",
+        "Creating Stunning Visuals for Streamers Worldwide",
+        "Elevate Your Brand with Custom Digital Art"
+      ];
+      let currentTaglineIndex = 0;
+      let isDeleting = false;
+      let currentText = "";
+      let typingSpeed = 100; // ms per character
+      let deletingSpeed = 50; // ms per character
+      let pauseDuration = 2000; // ms to pause after typing
+
+      function typeEffect() {
+        const fullText = taglines[currentTaglineIndex];
+
+        if (isDeleting) {
+          currentText = fullText.substring(0, currentText.length - 1);
+        } else {
+          currentText = fullText.substring(0, currentText.length + 1);
+        }
+
+        taglineElement.innerHTML = `${currentText}<span class="cursor">|</span>`;
+
+        let speed = isDeleting ? deletingSpeed : typingSpeed;
+
+        if (!isDeleting && currentText === fullText) {
+          // Pause before deleting
+          setTimeout(() => { isDeleting = true; typeEffect(); }, pauseDuration);
+        } else if (isDeleting && currentText === "") {
+          // Move to next tagline
+          isDeleting = false;
+          currentTaglineIndex = (currentTaglineIndex + 1) % taglines.length;
+          setTimeout(typeEffect, typingSpeed);
+        } else {
+          setTimeout(typeEffect, speed);
+        }
+      }
+
+      typeEffect();
+
+      // GSAP Animations
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Hero Section Animations
+      gsap.from(".animate-logo", {
+        opacity: 0,
+        scale: 0.3,
+        rotation: 360,
+        duration: 1.5,
+        ease: "elastic.out(1, 0.3)",
+      });
+      gsap.from(".animate-title", {
+        opacity: 0,
+        y: 100,
+        duration: 1,
+        delay: 0.3,
+        ease: "power3.out",
+      });
+      gsap.from(".animate-tagline", {
+        opacity: 0,
+        y: 50,
+        duration: 1,
+        delay: 0.6,
+        ease: "power3.out",
+      });
+      gsap.from(".animate-cta", {
+        opacity: 0,
+        y: 50,
+        duration: 1,
+        delay: 0.9,
+        ease: "power3.out",
+      });
+
+      // Gallery and Carousel Animations
+      gsap.utils
+        .toArray(".animate-gallery, .animate-carousel")
+        .forEach((item) => {
+          gsap.from(item, {
+            opacity: 0,
+            y: 100,
+            duration: 1,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: item,
+              start: "top 85%",
+              toggleActions: "play none none reverse",
+            },
+          });
+        });
+
+      // Enhanced Contact Section Animation
+      gsap.from(".animate-contact", {
+        opacity: 0,
+        y: 50,
+        duration: 1,
+        stagger: 0.3,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: "#contact",
+          start: "top 85%",
+          toggleActions: "play none none reverse",
+        },
+      });
+
+      // Modal Functionality
+      const modal = document.getElementById("imageModal");
+      const modalImage = document.getElementById("modalImage");
+      const closeModalBtn = document.getElementById("closeModal");
+
+      function openModal(imageSrc) {
+        modalImage.src = imageSrc;
+        modal.classList.add("show");
+        gsap.fromTo(
+          modalImage,
+          { opacity: 0, scale: 0.8 },
+          { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }
+        );
+      }
+
+      closeModalBtn.addEventListener("click", () => {
+        gsap.to(modalImage, {
+          opacity: 0,
+          scale: 0.8,
+          duration: 0.3,
+          ease: "power3.in",
+          onComplete: () => {
+            modal.classList.remove("show");
+          },
+        });
+      });
+
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) {
+          gsap.to(modalImage, {
+            opacity: 0,
+            scale: 0.8,
+            duration: 0.3,
+            ease: "power3.in",
+            onComplete: () => {
+              modal.classList.remove("show");
+            },
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

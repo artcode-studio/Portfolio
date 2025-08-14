@@ -1,0 +1,279 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #0a0a0a;
+  color: white;
+}
+
+/* Sections */
+section { padding: 60px 20px; text-align: center; }
+.alt-bg { background: linear-gradient(180deg, #141414, #0a0a0a); }
+
+/* Hero */
+.hero {
+  position: relative;
+  height: 100vh;
+  background: url('https://picsum.photos/1920/1080?random=20') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+.hero h1 {
+  font-size: 3rem;
+  animation: slideDown 1s ease forwards;
+}
+.hero span { color: #ff99ff; }
+.hero p { margin-top: 10px; opacity: 0; animation: fadeIn 1.5s ease forwards 0.5s; }
+
+/* Animations */
+@keyframes slideDown {
+  from { transform: translateY(-50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+/* Cards */
+.card {
+  overflow: hidden;
+  border-radius: 12px;
+  background: #1b1b1b;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card img, .card video {
+  width: 100%;
+  display: block;
+  transition: transform 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 15px 30px rgba(255,0,150,0.3);
+}
+.card:hover img, .card:hover video {
+  transform: scale(1.05);
+}
+
+/* Titles */
+.slide-title {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+.slide-title::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #ff00cc, #ff77ff);
+  transition: width 0.4s ease, left 0.4s ease;
+}
+.slide-title:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+/* Thank You */
+.thankyou img {
+  width: 180px;
+  border-radius: 50%;
+  margin-bottom: 20px;
+  box-shadow: 0 0 20px rgba(255,0,150,0.4);
+}
+
+@media (max-width: 768px) {
+  .hero h1 { font-size: 2rem; }
+}
+.masonry-grid {
+  display: grid;
+  grid-gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-auto-rows: 200px;
+  grid-auto-flow: dense;
+}
+
+.masonry-item {
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.masonry-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Random sizes */
+.masonry-item.wide {
+  grid-column: span 2;
+}
+.masonry-item.tall {
+  grid-row: span 2;
+}
+.masonry-item.big {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.logo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+}
+
+/* Stack Card Effect */
+.stack {
+  width: 200px;
+  max-width: 90%;
+  transition: 0.25s ease;
+}
+.stack:hover {
+  transform: rotate(5deg);
+}
+.stack:hover .card:before {
+  transform: translateY(-2%) rotate(-4deg);
+}
+.stack:hover .card:after {
+  transform: translateY(2%) rotate(4deg);
+}
+
+.card {
+  aspect-ratio: 3 / 2;
+  border: 4px solid #fff;
+  background-color: #fff;
+  position: relative;
+  transition: 0.15s ease;
+  cursor: pointer;
+  padding: 5%;
+}
+.card:before,
+.card:after {
+  content: "";
+  display: block;
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  border: 4px solid #fff;
+  background-color: #fff;
+  transform-origin: center;
+  z-index: -1;
+  transition: 0.15s ease;
+  top: 0;
+  left: 0;
+}
+.card:before {
+  transform: translateY(-2%) rotate(-6deg);
+}
+.card:after {
+  transform: translateY(2%) rotate(6deg);
+}
+
+.image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #eee;
+  overflow: hidden;
+}
+.image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.browser-warning {
+  margin-bottom: 4rem;
+}
+@supports (aspect-ratio: 1 / 1) {
+  .browser-warning {
+    display: none;
+  }
+}
+/* From Uiverse.io by janisar-hyder */ 
+img {
+  display: block;
+  max-width: 60%;
+}
+
+.stack {
+  width: 55%;
+  max-width: 400px;
+  transition: 0.25s ease;
+  &:hover {
+    transform: rotate(5deg);
+    .card:before {
+      transform: translatey(-2%) rotate(-4deg);
+    }
+    .card:after {
+      transform: translatey(2%) rotate(4deg);
+    }
+  }
+}
+
+.card {
+  aspect-ratio: 3 / 2;
+  border: 4px solid;
+  background-color: #fff;
+  position: relative;
+  transition: 0.15s ease;
+  cursor: pointer;
+  padding: 5% 5% 15% 5%;
+  &:before,
+  &:after {
+    content: "";
+    display: block;
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    border: 4px solid;
+    background-color: #fff;
+    transform-origin: center center;
+    z-index: -1;
+    transition: 0.15s ease;
+    top: 0;
+    left: 0;
+  }
+
+  &:before {
+    transform: translatey(-2%) rotate(-6deg);
+  }
+
+  &:after {
+    transform: translatey(2%) rotate(6deg);
+  }
+}
+.image {
+  width: 100%;
+  border: 4px solid;
+  background-color: #eee;
+  aspect-ratio: 1 / 1;
+  position: relative;
+}
+
+.browser-warning {
+  margin-bottom: 4rem;
+}
+
+@supports (aspect-ratio: 1 / 1) {
+  .browser-warning {
+    display: none;
+  }
+}
